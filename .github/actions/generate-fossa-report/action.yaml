@@ -207,7 +207,7 @@ runs:
           -v "${RUNNER_TEMP}:${RUNNER_TEMP}" \
           -v "${GITHUB_OUTPUT_DIR}:${GITHUB_OUTPUT_DIR}" \
           --workdir /github/workspace \
-          "ghcr.io/${OWNER}/maas-build-actions@sha256:f1f4e9c3dd7d100615b5c747f73a7388a5f8b7596fef61708421877715b58d9d" \
+          "ghcr.io/${OWNER}/maas-build-actions@sha256:d2e28e19c85f98b57ac215dd444ff97bb79e2ad6adcc4450a395b2b72c9411c8" \
           /bin/sh -c 'bash /maas-build-actions/actions/generate-fossa-report/generate-report.sh'
 
         # Publish a staged report to its real location (only reached if the container succeeded).
