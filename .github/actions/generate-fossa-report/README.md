@@ -91,7 +91,10 @@ The default `report_profile` is `standard`. Set `full` explicitly to get this pr
 ### SBOM Profile
 - Direct and deep dependencies
 - Licence scan, declared and concluded licences, copyright list
-- Fields: Library, License, FullTextLicense, Copyrights
+- Notice files, package hashes and versions
+- Fields: Library, License, FullTextLicense, Copyrights, ConcludedLicense, Authors, Description, OtherLicenses (discovered licences), ProjectUrl, PackageDownloadUrl, NoticeFiles
+
+Unknown dependencies and FOSSA projects are on by default in FOSSA. Licence file matches stay off: they add a file element per matched file (about 8x larger release SBOMs) and are not an NTIA minimum element. Declared project licences, vulnerabilities, package labels and non-licence copyrights stay off, as in the FOSSA NTIA preset.
 
 Requires `supplier`, which names the organization as the document creator. Without it, FOSSA's SPDX creator is not the product organization, and under `standard` `licenseConcluded` is `NOASSERTION`. Use it for the SPDX formats. It is also recorded as the document author (`authorName`).
 
