@@ -161,7 +161,7 @@ jobs:
             -e GH_ORG \
             -e GH_REPO \
             -e GITHUB_SHA \
-            ghcr.io/${OWNER}/maas-build-actions@sha256:34bc2d6f06aba54237c8747dd73636b13c592e9b58c07042fb0f14bbc379f7f1 \
+            ghcr.io/${OWNER}/maas-build-actions@sha256:64bed3500f79aed3f8c8c64184f4335c2a1ad1410ea2317bcae917f8ef9e88b6 \
             /bin/sh -c '. $VIRTUAL_ENV/bin/activate && cd $ACTIONS_PATH/prisma-vulnerability-checker && python prisma_vulnerability_checker.py'
       - name: Run SonarQube Hotspot Check
         if: ${{ fromJson(inputs.sonarqube_hotspot_check) }}
@@ -181,7 +181,7 @@ jobs:
             -e SONARQUBE_PROJECT_MAIN_BRANCH \
             -e SONARQUBE_QUERY_TOKEN \
             -e SONARQUBE_HOTSPOTS_API_URL \
-            ghcr.io/${OWNER}/maas-build-actions@sha256:34bc2d6f06aba54237c8747dd73636b13c592e9b58c07042fb0f14bbc379f7f1 \
+            ghcr.io/${OWNER}/maas-build-actions@sha256:64bed3500f79aed3f8c8c64184f4335c2a1ad1410ea2317bcae917f8ef9e88b6 \
             /bin/sh -c '. $VIRTUAL_ENV/bin/activate && cd $ACTIONS_PATH/sonarqube-hotspot-checker && python sonarqube_checker.py'
 
       - name: Setup Node.js
