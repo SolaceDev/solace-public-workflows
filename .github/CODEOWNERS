@@ -1,0 +1,2 @@
+# This action receives every caller's identity token and hands back a GitHub token.
+/github-federation/ @SolaceDev/cicd_core_team

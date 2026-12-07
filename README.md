@@ -35,6 +35,7 @@ Container image security scanning with FOSSA and optional Prisma Cloud integrati
 ### Utility Actions
 
 - [workflow-config-loader](workflow-config-loader/) - Centralized JSON config file parser
+- [github-federation](github-federation/) - Short-lived GitHub token from Solace's Octo STS service, no stored secret
 - [cicd-helper](.github/actions/cicd-helper/) - Common CI/CD utilities
 - [pr-size-check](.github/actions/pr-size-check/) - Pull request size validation
 
