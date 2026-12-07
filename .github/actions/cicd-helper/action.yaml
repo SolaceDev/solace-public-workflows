@@ -254,5 +254,5 @@ runs:
           -v "${RUNNER_TEMP}:${RUNNER_TEMP}" \
           -v "${GITHUB_OUTPUT_DIR}:${GITHUB_OUTPUT_DIR}" \
           --workdir /github/workspace \
-          "ghcr.io/${OWNER}/maas-build-actions@sha256:c6f09f174ce5b7f1b3be9fa6f2f2b4e6b2e709f564f1d68d29c95c2f1a6169af" \
+          "ghcr.io/${OWNER}/maas-build-actions@sha256:34bc2d6f06aba54237c8747dd73636b13c592e9b58c07042fb0f14bbc379f7f1" \
           /bin/sh -c 'source /maas-build-actions/venv/bin/activate && $RC_PYTHON $RC_HELPER_SCRIPT'
