@@ -11,9 +11,8 @@ A composite GitHub Action that scans Docker container images using Prisma Cloud'
 - Blocks releases on critical or high severity findings
 - Provides detailed scan results as outputs
 - Posts a GitHub Check Run (`Prisma Image Scan (<OS>/<ARCH>)`) linked to Prisma Cloud scan results
-- Uploads `pcc_scan_results.json` and `pcc_scan_output.txt` as artifacts
-- Uploads normalized `prisma_scan.json` as an artifact for Guardian-compatible consumers
-- Hides detailed vulnerability/compliance logs by default for public repositories
+- Uploads `pcc_scan_results.json`, `pcc_scan_output.txt` and the normalized `prisma_scan.json` as artifacts, when detailed logs are shown
+- Hides detailed vulnerability/compliance logs, and uploads no scan artifacts, by default for public repositories
 - Helpful error messages for authentication issues
 - Automatically publishes results to Prisma Cloud Console (configurable)
 - Optionally uploads Prisma scan results directly to Guardian via the REST API
@@ -158,7 +157,7 @@ jobs:
 | `vulnerability_grace_period_days` | No | `7` | Grace period for new vulnerabilities before they become blocking |
 | `bypass_blocking` | No | `false` | Bypass all release-blocking logic; action exits 0 regardless of findings. Use to consume scan outputs without failing the step (`scan_passed` still reflects the real policy result). |
 | `skip_image_pull` | No | `false` | Skip Docker pull and scan image already present locally |
-| `show_detailed_logs` | No | auto | Force detailed logs (`true`/`false`). Auto mode = hidden for public repos, shown otherwise |
+| `show_detailed_logs` | No | auto | Force detailed logs and the scan artifacts (`true`/`false`). Auto mode = hidden for public repos, shown otherwise |
 | `guardian_url` | No | empty | Guardian API base URL. When set with `guardian_key`, uploads normalized Prisma results to Guardian |
 | `guardian_key` | No | empty | Guardian API bearer token. When set with `guardian_url`, uploads normalized Prisma results to Guardian |
 | `guardian_product_version` | No | repo default branch | Guardian product version path segment. Defaults to the repository default branch when Guardian upload is enabled |

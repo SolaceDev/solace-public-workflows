@@ -132,7 +132,7 @@ Container registries may require authentication. Ensure you've logged in before 
 1. **Installation**: Checks if FOSSA CLI is installed, installs if needed
 2. **Parameter Parsing**: Converts environment variables to CLI arguments using [parse-fossa-container-params.sh](./parse-fossa-container-params.sh)
 3. **Analysis**: Runs `fossa container analyze <image>` to scan the container
-4. **Testing**: Runs `fossa container test <image>` to check policy compliance (unless skipped)
+4. **Testing**: Runs `fossa container test <image>` to check policy compliance (unless skipped). Its issue list, which includes vulnerabilities, is printed only in a private or internal repository
 
 ## Examples
 
