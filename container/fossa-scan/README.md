@@ -55,7 +55,6 @@ All configuration is done through environment variables with the `CONTAINER_FOSS
 |----------|-------------|---------|
 | `CONTAINER_FOSSA_SKIP_TEST` | Skip the policy test step | `false` |
 | `CONTAINER_FOSSA_DEBUG` | Enable debug logging | `false` |
-| `CONTAINER_FOSSA_ONLY_SYSTEM_DEPS` | Analyze only operating-system packages, not application dependencies | `false` |
 | `CONTAINER_FOSSA_PROJECT` | Override project name | Auto-detected |
 | `CONTAINER_FOSSA_REVISION` | Git revision/commit SHA | Auto-detected |
 | `CONTAINER_FOSSA_BRANCH` | Git branch name | Auto-detected |
