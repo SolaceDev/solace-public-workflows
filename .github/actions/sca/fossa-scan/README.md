@@ -8,7 +8,7 @@ This action uses a JSON-based configuration system (`fossa-params.json`) to dyna
 
 **Performance Features:**
 - Automatically checks if FOSSA CLI is already installed before downloading (saves time in cached environments)
-- Configurable test step execution via `fossa.skip_test` parameter
+- Configurable test step execution via `fossa.skip_test` parameter. The issue list `fossa test` prints, which includes vulnerabilities, is shown only in a private or internal repository
 
 ## Configuration
 

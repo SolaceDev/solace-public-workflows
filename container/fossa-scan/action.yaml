@@ -57,8 +57,20 @@ runs:
       if: ${{ env.CONTAINER_FOSSA_SKIP_TEST != 'true' }}
       continue-on-error: true
       shell: bash
+      env:
+        REPO_VISIBILITY: ${{ github.event.repository.visibility }}
       run: |
         echo "::group::⏳ FOSSA Container Test - Wait For Results"
         echo "Running: fossa container test $CONTAINER_FOSSA_IMAGE $CONTAINER_FOSSA_TEST_ARGS"
-        fossa container test $CONTAINER_FOSSA_IMAGE $CONTAINER_FOSSA_TEST_ARGS
+        # fossa test lists every issue, vulnerabilities included, and a public repository's logs are public. The
+        # list is printed only for a private or internal repository; unknown visibility is treated as public.
+        # The FOSSA Guard steps report the verdict either way.
+        status=0
+        if [ "$REPO_VISIBILITY" = "private" ] || [ "$REPO_VISIBILITY" = "internal" ]; then
+          fossa container test $CONTAINER_FOSSA_IMAGE $CONTAINER_FOSSA_TEST_ARGS || status=$?
+        else
+          fossa container test $CONTAINER_FOSSA_IMAGE $CONTAINER_FOSSA_TEST_ARGS > /dev/null 2>&1 || status=$?
+          echo "fossa container test exited $status; its issue list is hidden (repository visibility: ${REPO_VISIBILITY:-unknown})"
+        fi
         echo "::endgroup::"
+        exit "$status"

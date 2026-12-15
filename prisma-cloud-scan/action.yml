@@ -389,7 +389,7 @@ runs:
 
         if [ "$SHOW_DETAILED_LOGS" != "true" ]; then
           echo "Detailed vulnerability/compliance findings are hidden in logs."
-          echo "Use the Prisma Console link and uploaded artifact for full details."
+          echo "Use the Prisma Console link for full details."
         fi
 
         echo "✅ Scan completed"
@@ -462,9 +462,10 @@ runs:
         fi
         echo "name=prisma-cloud-scan-results-${RUNNER_OS_VALUE}-${RUNNER_ARCH_VALUE}-${SAFE_TAG}" >> $GITHUB_OUTPUT
 
+    # The files list every finding, and anyone can download a public repository's artifacts.
     - name: Upload Scan Results
       id: upload_artifacts
-      if: always()
+      if: ${{ always() && steps.scan_image.outputs.show_detailed_logs == 'true' }}
       uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
       with:
         name: ${{ steps.artifact_name.outputs.name }}
