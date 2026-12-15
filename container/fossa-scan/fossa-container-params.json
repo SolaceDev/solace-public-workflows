@@ -28,6 +28,14 @@
       "example": "fossa.debug=true"
     },
     {
+      "env": "CONTAINER_FOSSA_ONLY_SYSTEM_DEPS",
+      "flag": "--only-system-deps",
+      "type": "flag",
+      "commands": ["analyze"],
+      "description": "Analyze only the image's operating-system packages (apk, dpkg, rpm), not the application dependencies found in it",
+      "example": "fossa.only_system_deps=true"
+    },
+    {
       "env": "CONTAINER_FOSSA_PROJECT",
       "flag": "--project",
       "type": "value",
