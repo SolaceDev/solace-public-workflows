@@ -46,6 +46,10 @@ Pin the action to a full commit SHA and keep the version as a trailing comment.
   The action prints the claims of the identity token in a log group, which is what to compare a
   policy against when an exchange is refused.
 
+When no token is issued, the step ends with a link to the
+[troubleshooting page](https://sol-jira.atlassian.net/wiki/spaces/DevOps/pages/7078051846)
+(Solace-internal), which lists the reasons and the fix for each.
+
 ## Fork of `octo-sts/action`
 
 This is a copy of [`octo-sts/action`](https://github.com/octo-sts/action) v1.1.1
@@ -56,9 +60,10 @@ This is a copy of [`octo-sts/action`](https://github.com/octo-sts/action) v1.1.1
 | `domain` input, default `octo-sts.dev` | No `domain` input. `environment` picks one of two fixed hosts | A workflow that forgets or mistypes `domain` would send its identity token to someone else's service |
 | `scope` input, an org or `org/repo` | `org` input, one of four organizations | Solace's service serves organization policies only |
 | `identity` passed through | `identity` must match `^[a-z0-9][a-z0-9-]{1,62}$` | Both inputs go into the request URL, so nothing else may reach it |
+| Errors end the step with the error only | Every failure also prints a link to Solace's troubleshooting page (`fail`) | octo-sts does not say which claim was refused, so the caller needs to know where to look |
 
-`post.js` is unchanged. In `index.js` only the input handling differs (`resolveInputs`); the
-exchange, retry, masking and output code is upstream's.
+`post.js` is unchanged. In `index.js` only the input handling (`resolveInputs`) and the failure
+exits (`fail`) differ; the exchange, retry, masking and output code is upstream's.
 
 To take an upstream change, compare `index.js` and `post.js` with the new upstream release, apply
 the change by hand, and update the version and commit in the file headers and in this section.
