@@ -14,6 +14,18 @@ const DOMAINS = {
 };
 const ORGS = ['SolaceDev', 'SolaceLabs', 'SolaceTechCOE', 'SolaceProducts'];
 const IDENTITY = /^[a-z0-9][a-z0-9-]{1,62}$/;
+// Solace-internal page: the reasons a token is refused and the fix for each.
+const TROUBLESHOOTING = 'https://sol-jira.atlassian.net/wiki/spaces/DevOps/pages/7078051846';
+
+/**
+ * Reports why no token was issued, points at the troubleshooting page and ends the step.
+ * @param {string} message - The reason, as one or more lines (only the first becomes the annotation)
+ */
+function fail(message) {
+    console.log(`::error::${message}`);
+    console.log(`::error::No GitHub token was issued. The common reasons and the fix for each: ${TROUBLESHOOTING}`);
+    process.exit(1);
+}
 
 /**
  * Checks the action's inputs and turns them into the scope, identity and domain of the exchange.
@@ -103,16 +115,14 @@ if (require.main === module) {
     const actionsUrl = process.env.ACTIONS_ID_TOKEN_REQUEST_URL;
 
     if (!actionsToken || !actionsUrl) {
-        console.log(`::error::Missing required environment variables; have you set 'id-token: write' in your workflow permissions?`);
-        process.exit(1);
+        fail(`Missing required environment variables; have you set 'id-token: write' in your workflow permissions?`);
     }
 
     let scope, identity, domain;
     try {
         ({ scope, identity, domain } = resolveInputs(process.env));
     } catch (err) {
-        console.log(`::error::${err.message}`);
-        process.exit(1);
+        fail(err.message);
     }
 
     (async function main() {
@@ -148,7 +158,7 @@ if (require.main === module) {
         }
         const json2 = await res2.json();
 
-        if (!json2.token) { console.log(`::error::${json2.message}`); process.exit(1); }
+        if (!json2.token) { fail(json2.message); }
         const tok = json2.token;
 
         const crypto = require('crypto');
@@ -160,7 +170,7 @@ if (require.main === module) {
         fs.appendFile(process.env.GITHUB_OUTPUT, `token=${tok}`, function (err) { if (err) throw err; }); // Write the output.
         fs.appendFile(process.env.GITHUB_STATE, `token=${tok}`, function (err) { if (err) throw err; }); // Write the state, so the post job can delete the token.
     } catch (err) {
-        console.log(`::error::${err.stack}`); process.exit(1);
+        fail(err.stack);
     }
     })();
 }
